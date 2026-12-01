@@ -1,0 +1,1358 @@
+%Version 3.1 December 2024
+
+% See section 11 of the User Manual for version history
+
+%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%                                                                 %%
+
+%% Please do not use \input{...} to include other tex files.       %%
+
+%% Submit your LaTeX manuscript as one .tex document.              %%
+
+%%                                                                 %%
+
+%% All additional figures and files should be attached             %%
+
+%% separately and not embedded in the \TeX\ document itself.       %%
+
+%%                                                                 %%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+
+%% to print line numbers in the margin use lineno option %%
+
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove "Numbered" in the optional parenthesis. 
+
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+
+ 
+
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+
+%%<additional latex packages if required can be included here>
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+
+\usepackage{multirow}
+
+\usepackage{amsmath,amssymb,amsfonts}
+
+\usepackage{amsthm}
+
+\usepackage{mathrsfs}
+
+\usepackage[title]{appendix}
+
+\usepackage{xcolor}
+
+\usepackage{textcomp}
+
+\usepackage{manyfoot}
+
+\usepackage{booktabs}
+
+\usepackage{algorithm}
+
+\usepackage{algorithmicx}
+
+\usepackage{algpseudocode}
+
+\usepackage{listings}
+
+\usepackage{tabularx}
+
+\usepackage{placeins}
+
+%%%%
+
+%%%%%=============================================================================%%%%
+
+%%%%  Remarks: This template is provided to aid authors with the preparation
+
+%%%%  of original research articles intended for submission to journals published 
+
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+
+%%%%  production teams to conform to Springer Nature technical requirements. 
+
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+
+%%%%  template package for technical guidance.
+
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+
+\theoremstyle{thmstyleone}%
+
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+
+\newtheorem{proposition}[theorem]{Proposition}% 
+
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+
+\newtheorem{example}{Example}%
+
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\usepackage{float}
+
+\begin{document}
+
+\title[Article Title]{Avaliação do Tratamento de Outliers em Algoritmos de Agrupamento com Paralelismo por Tarefas Independentes no Processo KDD}
+
+%%=============================================================%%
+
+%% GivenName	-> \fnm{Joergen W.}
+
+%% Particle	-> \spfx{van der} -> surname prefix
+
+%% FamilyName	-> \sur{Ploeg}
+
+%% Suffix	-> \sfx{IV}
+
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+
+%%=============================================================%%
+
+\author*[1]{\fnm{Edmar Augusto} \sur{Yokome}}
+\email{edmar.yokome@unesp.br}
+
+\affil[1]{\orgdiv{Departamento de Ci\^{e}ncia da Computa\c{c}\~{a}o},
+\orgname{Universidade Estadual Paulista (UNESP)},
+\orgaddress{\city{S\~{a}o Jos\'{e} do Rio Preto},
+\state{S\~{a}o Paulo}, \country{Brasil}}}
+%%==================================%%
+
+%% Sample for unstructured abstract %%
+
+%%==================================%%
+
+\abstract{
+
+Este artigo apresenta os resultados de um estudo que investiga os impactos de diferentes técnicas de tratamento de outliers no desempenho computacional dos algoritmos de agrupamento K-Means, DBSCAN e BIRCH em execuções sequenciais e paralelas, no contexto do Processo de Descoberta de Conhecimento em Bases de Dados (KDD). Utilizou-se a base pública de consumo elétrico Individual Household Electric Power Consumption, na qual foram aplicados o pré-processamento e as cinco técnicas de tratamento de outliers: Z-Score, Intervalo Interquartil (IQR), Winsorização, Isolation Forest e Local Outlier Factor (LOF). Os experimentos compreenderam 90 combinações, considerando os algoritmos de agrupamento, os tamanhos das amostras e os cenários de tratamento. A avaliação considerou o tempo de execução, o speedup e a eficiência computacional, empregando dois processos para a execução paralela de tarefas independentes. O Adjusted Rand Index (ARI) foi utilizado para verificar a equivalência dos agrupamentos. Os resultados demonstraram que o tratamento de outliers influenciou distintamente o desempenho dos algoritmos, não havendo relação direta entre a redução do volume de dados e a diminuição do tempo de processamento. O K-Means apresentou o menor tempo médio sequencial na amostra de 50.000 registros, enquanto o BIRCH apresentou ganhos de paralelismo relativamente consistentes. O DBSCAN alcançou o maior speedup agregado, de aproximadamente 2,26. Todas as comparações apresentaram ARI igual a 1, indicando equivalência dos agrupamentos. Conclui-se que a escolha da técnica de tratamento de outliers deve considerar tanto a redução do volume de dados quanto seu impacto no comportamento computacional dos algoritmos de agrupamento.
+
+}
+
+%%================================%%
+
+%% Sample for structured abstract %%
+
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+
+% 
+
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+
+% 
+
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+
+% 
+
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{Processo KDD, Tratamento de Outliers, Algoritmos de Agrupamento, Desempenho Computacional, Processamento Paralelo.}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introdução}\label{sec:introduction}
+
+O KDD (Knowledge Discovery in Databases) \'{e} um modelo conceitual que organiza o processo de descoberta de conhecimento a partir de conjuntos de dados, compreendendo diferentes atividades, entre as quais a minera\c{c}\~{a}o de dados representa uma etapa espec\'{i}fica \cite{Plotnikova2023}.
+
+No contexto da minera\c{c}\~{a}o de dados, destacam-se diferentes tarefas destinadas \`{a} identifica\c{c}\~{a}o de padr\~{o}es e \`{a} extra\c{c}\~{a}o de informa\c{c}\~{o}es relevantes, entre elas: a classifica\c{c}\~{a}o, a associa\c{c}\~{a}o e o agrupamento. Essas tarefas apresentam caracter\'{i}sticas e objetivos distintos, sendo aplicadas de acordo com a natureza dos dados e os prop\'{o}sitos da an\'{a}lise.
+
+A tarefa de agrupamento caracteriza-se como uma abordagem de aprendizado n\~{a}o supervisionado, cujo objetivo \'{e} organizar os registros em grupos de acordo com suas caracter\'{i}sticas e similaridades, sem a necessidade de r\'{o}tulos previamente definidos \cite{Chaudhry2023}. Entre os algoritmos empregados nessa tarefa, estão: o K-Means, o DBSCAN e o BIRCH, que representam, respectivamente, abordagens baseadas em centroides, densidade e agrupamento hierárquico
+
+Os outliers são dados que apresentam desvios significativos em relação aos padrões predominantes em um conjunto de dados. A presen\c{c}a de outliers pode comprometer a qualidade dos agrupamentos, dificultando a forma\c{c}\~{a}o de grupos coesos e bem separados entre si. Nesse contexto, a identifica\c{c}\~{a}o e a remo\c{c}\~{a}o desses dados at\'{i}picos podem contribuir para a melhoria da qualidade dos agrupamentos, embora os resultados dependam das caracter\'{i}sticas dos conjuntos de dados e dos algoritmos utilizados \cite{NowakBrzezinska2022}.
+
+O tratamento de outliers pode ser realizado por meio de diferentes t\'{e}cnicas, entre as quais: o Z-Score, o intervalo interquartil (IQR), a Winsoriza\c{c}\~{a}o, o Isolation Forest e o Local Outlier Factor (LOF). Essas t\'{e}cnicas apresentam diferentes fundamentos estat\'{i}sticos e computacionais, permitindo identificar ou tratar observa\c{c}\~{o}es at\'{i}picas de acordo com as caracter\'{i}sticas e a distribui\c{c}\~{a}o dos dados.
+
+Além da qualidade dos agrupamentos, o custo computacional constitui um aspecto relevante na mineração de dados, especialmente diante do processamento de grandes volumes de dados. Nesse contexto, estratégias de execução paralela podem contribuir para a redução do tempo de processamento.
+
+Diante desse contexto, surge a seguinte quest\~{a}o de pesquisa: como diferentes t\'{e}cnicas de tratamento de outliers influenciam o desempenho computacional dos algoritmos de agrupamento: K-Means, DBSCAN e BIRCH, considerando diferentes volumes de dados e estratégias de execu\c{c}\~{o}es sequenciais e paralelas? Adicionalmente, busca-se investigar se a execu\c{c}\~{a}o paralela de tarefas independentes proporciona ganhos de desempenho computacional, mantendo a equival\^{e}ncia dos agrupamentos em rela\c{c}\~{a}o \`{a} execu\c{c}\~{a}o sequencial.
+
+Para responder a essa questão, adotou-se uma metodologia experimental fundamentada na adaptação das etapas do processo KDD, integrando o tratamento de outliers, a aplicação dos algoritmos de agrupamento e a avaliação comparativa das execuções sequenciais e paralelas.
+
+As contribuições deste trabalho consistem na avaliação experimental da relação entre as alterações promovidas pelo tratamento de outliers e o custo computacional dos algoritmos de agrupamento, bem como na investigação dos ganhos proporcionados pelo paralelismo por tarefas independentes, considerando a preservação das partições produzidas. Adicionalmente, apresenta-se um protocolo experimental que pode ser reproduzido ou adaptado em outras investigações de agrupamento de dados.
+
+A organiza\c{c}\~{a}o do artigo compreende: trabalhos relacionados (Se\c{c}\~{a}o~\ref{sec:related}), materiais e m\'{e}todos (Se\c{c}\~{a}o~\ref{sec:methods}), resultados e discuss\~{a}o (Se\c{c}\~{a}o~\ref{sec:results}) e as conclus\~{o}es (Se\c{c}\~{a}o~\ref{sec:conclusion}).
+
+\section{Trabalhos relacionados}\label{sec:related}
+
+A revisão da literatura foi organizada em quatro eixos temáticos, com o objetivo de fundamentar a metodologia experimental e identificar oportunidades de investigação relacionadas ao problema de pesquisa.
+
+\begin{itemize}
+    \item Processo KDD e pré-processamento de dados;
+    \item Técnicas de detecção e tratamento de outliers;
+    \item Algoritmos de agrupamento aplicados a dados de consumo de energia elétrica;
+    \item Desempenho computacional em estratégias de execução sequencial e paralela.
+\end{itemize}
+
+\subsection{Processo KDD e pré-processamento de dados}
+\label{sec:processokdd}
+A organização das etapas do processo KDD e a escolha dos procedimentos de pré-processamento desempenham um papel importante no desenvolvimento de projetos de mineração de dados. Nesse contexto, diferentes estudos têm investigado a adaptação do processo de descoberta de conhecimento às características específicas de cada domínio de aplicação, bem como os impactos da preparação dos dados sobre os resultados obtidos pelas técnicas de mineração.
+
+\cite{Plotnikova2023} investigaram a necessidade de adaptação dos modelos de processos de mineração de dados às características específicas dos domínios de aplicação. Os autores propuseram o Financial Industry Process for Data Mining (FIN-DM), uma adaptação do modelo CRISP-DM direcionada ao setor financeiro, incorporando requisitos relacionados à governança, ao gerenciamento de riscos, à conformidade regulatória e à garantia da qualidade. A abordagem foi desenvolvida e validada com a participação de especialistas em mineração de dados e tecnologia da informação. De maneira semelhante, o presente trabalho adota a adaptação de um modelo de descoberta de conhecimento, utilizando o processo KDD como referência para a organização das etapas experimentais.
+
+\cite{Wongoutong2024} investigou a influência do dimensionamento da escala dos atributos sobre os resultados produzidos pelo algoritmo K-Means. O estudo considerou dez conjuntos de dados reais e cinco técnicas de transformação de escala: padronização por Z-Score, normalização Min-Max, transformação por percentis, escalonamento pelo valor absoluto máximo e RobustScaler. Os resultados demonstraram que a transformação da escala dos atributos contribuiu para a melhoria dos agrupamentos, especialmente em conjuntos de dados cujos atributos apresentavam diferentes unidades de medida. Diferentemente dessa abordagem, o presente trabalho estabelece um procedimento comum de pré-processamento dos dados, incluindo a padronização dos atributos, e direciona a investigação aos impactos computacionais decorrentes da aplicação de diferentes técnicas de tratamento de outliers.
+
+\subsection{Tratamento de outliers e algoritmos de agrupamento}
+\label{sec:algoritmos}
+\cite{NowakBrzezinska2022} investigaram a influência da presença de outliers sobre a qualidade dos agrupamentos produzidos pelos algoritmos K-Means e Agglomerative Hierarchical Clustering (AHC). Para isso, empregaram as técnicas Local Outlier Factor (LOF) e Connectivity-based Outlier Factor (COF), considerando diferentes percentuais de remoção de registros. A avaliação foi realizada utilizando os índices Davies-Bouldin e Dunn.
+
+\cite{Han2022} desenvolveram o ADBench, um benchmark destinado à avaliação comparativa de algoritmos de detecção de anomalias. O estudo contemplou 30 algoritmos e 57 conjuntos de dados, considerando diferentes níveis de supervisão, tipos de anomalias e condições de ruído. 
+
+\cite{SanchezVinces2025} realizaram uma avaliação experimental de métodos de detecção de outliers baseados em agrupamento, utilizando 46 conjuntos de dados reais e sintéticos. Os resultados demonstraram que métodos fundamentados em agrupamento podem apresentar desempenho competitivo em relação a outras abordagens de detecção de outliers.
+
+Os estudos apresentados abordam diferentes relações entre a detecção de outliers e o agrupamento de dados, considerando aspectos como a qualidade das partições, a avaliação de métodos de detecção de anomalias e a utilização do agrupamento como mecanismo de identificação de observações atípicas. Em contraste, esta pesquisa concentra-se nos efeitos computacionais do tratamento de outliers realizado previamente à aplicação dos algoritmos de agrupamento.
+
+\subsection{Agrupamento e tratamento de outliers em dados de consumo elétrico}
+\label{sec:cosumoeletrico}
+No domínio do consumo de energia elétrica, diferentes pesquisas exploram a combinação de algoritmos de agrupamento e técnicas de detecção de outliers para identificar comportamentos anormais.
+
+\cite{Liu2024} propuseram uma abordagem não supervisionada para a detecção de padrões anormais de consumo elétrico, combinando seleção de características baseada em múltiplos agrupamentos com um modelo de mistura gaussiana. A abordagem foi direcionada à identificação de comportamentos potencialmente anômalos em sistemas de distribuição de energia elétrica.
+
+\cite{MedinaGonzalez2026} investigaram a detecção de anomalias em padrões de consumo de energia elétrica por meio de uma abordagem que combina a análise de componentes principais (PCA) e o algoritmo HDBSCAN. O estudo utiliza dados provenientes de sistemas avançados de medição, buscando identificar comportamentos atípicos a partir das características dos perfis de consumo.
+
+\subsection{Paralelismo e desempenho computacional de algoritmos de agrupamento}
+\label{sec:paralelismo}
+\cite{Ahmed2025} propuseram uma abordagem denominada Algorithm-Independent Acceleration and Parallelization of Clustering Implementations (ACE), destinada à aceleração de algoritmos de agrupamento. A metodologia emprega estratégias de particionamento dos dados, divisão e conquista, busca paralela de hiperparâmetros e agregação de resultados intermediários, permitindo reduzir os requisitos computacionais associados à execução de determinados algoritmos.
+
+A estratégia adotada no presente trabalho diferencia-se dessa abordagem por empregar o paralelismo de tarefas experimentais independentes, sem modificar as implementações originais dos algoritmos de agrupamento. Dessa forma, busca-se avaliar os ganhos computacionais decorrentes da distribuição das tarefas entre processos distintos, verificando também a equivalência dos agrupamentos produzidos nas execuções sequencial e paralela.
+
+\subsection{Posicionamento do presente estudo}
+\label{sec:presenteestudo}
+Os trabalhos analisados apresentam diferentes perspectivas relacionadas ao tratamento de outliers, à qualidade dos agrupamentos, à detecção de anomalias em dados de consumo de energia elétrica e à aceleração computacional de algoritmos de agrupamento. Entretanto, no conjunto de trabalhos consultados, não foi identificada uma abordagem que contemple simultaneamente a comparação de múltiplas técnicas de tratamento de outliers, diferentes algoritmos de agrupamento e estratégias de execução sequencial e paralela de tarefas independentes, considerando um protocolo experimental comum fundamentado no processo KDD.
+
+Diante dessa lacuna, o presente estudo diferencia-se por investigar de maneira integrada os efeitos das alterações promovidas pelo tratamento de outliers sobre o comportamento computacional dos algoritmos de agrupamento. Adicionalmente, avalia-se a possibilidade de reduzir o tempo de processamento mediante o paralelismo por tarefas independentes, sem modificar as implementações originais dos algoritmos ou comprometer a equivalência das partições produzidas.
+
+
+\section{Materiais e métodos}\label{sec:methods}
+
+\subsection{Fluxo metodológico}
+
+A metodologia proposta foi organizada em etapas interdependentes, contemplando desde a seleção da base de dados até a interpretação dos resultados experimentais. A Figura~\ref{fig:arquitetura}  apresenta o processo KDD adaptado para este trabalho:
+
+\FloatBarrier
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{kddadpt.png}
+    \caption{Arquitetura metodológica proposta para 
+    o desenvolvimento da pesquisa.}
+    \label{fig:arquitetura}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria, com base 
+    em Fayyad et al.~\cite{Fayyad1996}.}
+\end{figure}
+
+\FloatBarrier
+
+Inicialmente, realizou-se a seleção da base de dados, seguida pelo pré-processamento, tratamento dos valores ausentes, padronização dos atributos e geração de amostras com diferentes quantidades de registros. Posteriormente, foram aplicadas as técnicas de tratamento de outliers, constituindo seis cenários experimentais.
+
+Sobre os conjuntos de dados resultantes, foram executados os algoritmos de agrupamento, avaliando-se a qualidade das partições, a estabilidade dos resultados e o desempenho computacional. Após a validação dos experimentos sequenciais, incorporou-se uma estratégia de paralelismo por tarefas independentes, permitindo comparar os tempos de processamento e verificar a equivalência dos agrupamentos produzidos.
+
+
+\subsection{Base de dados}
+
+Para a realização dos experimentos, utilizou-se a base de dados Individual Household Electric Power Consumption, disponibilizada no repositório UCI Machine Learning Repository. A base contém medições de consumo de energia elétrica residencial, sendo composta originalmente por 2.075.259 registros.
+
+A escolha dessa base fundamenta-se na disponibilidade de um volume expressivo de registros, na presença de atributos numéricos com diferentes escalas e na existência de valores ausentes e potencialmente atípicos, características relevantes para a proposta do trabalho.
+
+A base de dados é composta por nove atributos, dos quais sete são numéricos e foram selecionados para a aplicação dos algoritmos de agrupamento. A Tabela~\ref{tab:atributos_dataset} apresenta os atributos que compõem a base de dados e suas respectivas características.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Descrição dos atributos da base de dados}
+    \label{tab:atributos_dataset}
+
+    \begin{tabularx}{\linewidth}{l X c}
+        \toprule
+        \textbf{Atributo} & 
+        \textbf{Descrição} & 
+        \textbf{Unidade} \\
+        \midrule
+        Date & Data da medição & Data \\
+        Time & Horário da medição & Hora \\
+        Global\_active\_power & Potência ativa global & kW \\
+        Global\_reactive\_power & Potência reativa global & kW \\
+        Voltage & Tensão elétrica & V \\
+        Global\_intensity & Intensidade da corrente elétrica & A \\
+        Sub\_metering\_1 & Consumo do primeiro submedidor & Wh \\
+        Sub\_metering\_2 & Consumo do segundo submedidor & Wh \\
+        Sub\_metering\_3 & Consumo do terceiro submedidor & Wh \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{0.2cm}
+
+    \begin{flushleft}
+        {\footnotesize Fonte: elaboração própria, com base 
+        em Hebrail e Berard~\cite{Hebrail2006}.}
+    \end{flushleft}
+\end{table}
+
+\FloatBarrier
+
+Os atributos temporais foram utilizados na identificação dos registros, enquanto os sete atributos numéricos constituíram o espaço multidimensional empregado pelos algoritmos de agrupamento.
+
+Dessa forma, cada registro foi representado por um vetor de sete dimensões:
+
+\begin{equation}
+X_i = (x_{i1}, x_{i2}, \ldots, x_{i7})
+\label{eq:vetor_atributos}
+\end{equation}
+
+em que cada componente corresponde a uma variável relacionada ao consumo de energia elétrica.
+
+\subsection{Pré-processamento e geração das amostras}
+\label{sec:preprocessamento}
+A etapa de pré-processamento teve como finalidade adequar os dados para a aplicação dos algoritmos. O procedimento contemplou a conversão dos atributos para os tipos de dados apropriados, a integração dos campos de data e horário, a identificação e o tratamento dos valores ausentes, a seleção dos atributos numéricos e a padronização dos dados.
+
+Durante os testes preliminares, verificou-se que a imputação pela mediana de registros com todos os atributos numéricos ausentes produzia concentrações artificiais de registros idênticos, interferindo nas relações de vizinhança utilizadas pelo LOF. Diante dessa condição, optou-se pela remoção desses registros.
+
+A padronização dos atributos foi realizada utilizando o método \textit{StandardScaler}\footnote{Disponível na biblioteca Scikit-learn. Documentação oficial: \url{https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html}}, que transforma os valores dos atributos numéricos não constantes de modo que apresentem média igual a zero e desvio padrão igual a um. Esse procedimento reduz a influência das diferenças de escala sobre os cálculos de distância e as relações de vizinhança empregados pelos algoritmos de agrupamento, conforme a Equação~\eqref{eq:standardscaler}:
+
+
+\begin{equation}
+    z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
+    \label{eq:standardscaler}
+\end{equation}
+
+em que:
+\begin{itemize}
+    \item $z_{ij}$: valor padronizado do atributo $j$ do registro $i$;
+    \item $x_{ij}$: valor original do atributo $j$ do registro $i$;
+    \item $\mu_j$: média dos valores do atributo $j$;
+    \item $\sigma_j$: desvio padrão dos valores do atributo $j$.
+\end{itemize}
+
+Após o pré-processamento, foram geradas cinco amostras com diferentes quantidades de registros, permitindo investigar a influência do volume de dados sobre o comportamento dos algoritmos. A Tabela~\ref{tab:amostras_experimentais} apresenta os tamanhos das amostras experimentais.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Tamanhos das amostras experimentais}
+    \label{tab:amostras_experimentais}
+
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Identificação} &
+        \textbf{Quantidade de registros} &
+        \textbf{Dimensões} \\
+        \midrule
+        A1 & 1.000  & 7 \\
+        A2 & 5.000  & 7 \\
+        A3 & 10.000 & 7 \\
+        A4 & 20.000 & 7 \\
+        A5 & 50.000 & 7 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+A geração das amostras foi realizada de maneira reproduzível, mediante a utilização de uma semente aleatória fixa. Para cada tamanho, a mesma amostra inicial foi utilizada na construção dos seis cenários experimentais, evitando que diferenças na seleção inicial dos registros interferissem na comparação dos tratamentos.
+
+\subsection{Técnicas de tratamento de outliers}
+
+Para investigar a influência dos valores atípicos sobre os algoritmos de agrupamento, foram selecionadas cinco técnicas de tratamento de outliers, abrangendo abordagens estatísticas e métodos fundamentados em aprendizado de máquina não supervisionado. Além dessas técnicas, foi definido um cenário de referência, correspondente aos dados pré-processados sem tratamento específico de outliers.
+
+A Tabela~\ref{tab:cenarios_outliers} apresenta uma visão geral das técnicas de tratamento de outliers utilizadas neste estudo, destacando suas respectivas abordagens metodológicas e estratégias de tratamento. 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cenários experimentais de tratamento de outliers}
+    \label{tab:cenarios_outliers}
+
+    \begin{tabularx}{\textwidth}{l l X X}
+        \toprule
+        \textbf{Cenário} &
+        \textbf{Técnica} &
+        \textbf{Abordagem} &
+        \textbf{Tratamento} \\
+        \midrule
+        C1 & Original & Referência &
+        Sem tratamento de outliers \\
+
+        C2 & Z-Score & Estatística &
+        Remoção \\
+
+        C3 & IQR & Estatística &
+        Remoção \\
+
+        C4 & Winsorização & Estatística &
+        Limitação dos valores extremos \\
+
+        C5 & Isolation Forest & Aprendizado de máquina &
+        Remoção \\
+
+        C6 & Local Outlier Factor & Densidade local &
+        Remoção \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+Nas subseções \ref{sec:zscore}, \ref{sec:IQR}, \ref{sec:winsorizacao}, \ref{sec:isolationforest} e \ref{sec:lof} são apresentados os fundamentos conceituais e as principais características de cada técnica de tratamento de outliers empregada neste estudo.
+
+\subsubsection{Z-Score}\label{sec:zscore}
+
+O Z-Score é uma medida estatística que indica quantos desvios padrão um determinado valor está acima ou abaixo  da média do respectivo atributo \cite{MenendezGarcia2023}. A fórmula dessa técnica de tratamento de outlier é representada na Equação~\eqref{eq:zscore}:
+
+\begin{equation}
+    z_i = \frac{x_i - \mu}{\sigma}
+    \label{eq:zscore}
+\end{equation}
+
+em que:
+\begin{itemize}
+    \item $z_i$: escore padronizado da observação $i$;
+    \item $x_i$: valor original da observação $i$;
+    \item $\mu$: média dos valores;
+    \item $\sigma$: desvio padrão dos valores.
+\end{itemize}
+
+
+Neste trabalho, adotou-se o limite de três desvios-padrão, conforme a Equação~\eqref{eq:criterio_zscore}:
+
+\begin{equation}
+    |z_{ij}| > 3
+    \label{eq:criterio_zscore}
+\end{equation}
+
+Um registro é removido quando pelo menos um de seus atributos numéricos apresentou valor absoluto de Z-Score superior ao limite estabelecido.
+
+\subsubsection{Intervalo Interquartil (IQR)} \label{sec:IQR}
+O Intervalo Interquartil (IQR) é uma medida estatística de dispersão fundamentada na diferença entre o terceiro e o primeiro quartil da distribuição dos dados. A partir dessa medida, são estabelecidos limites inferiores e superiores que permitem identificar observações potencialmente atípicas~\cite{Tukey1977}.
+
+O intervalo interquartil é definido por:
+
+\begin{equation}
+    IQR = Q_3 - Q_1
+    \label{eq:iqr}
+\end{equation}
+
+Os limites para a identificação de outliers são definidos por:
+
+\begin{equation}
+    L_{\mathrm{inf}} = Q_1 - 1{,}5 \cdot IQR
+    \label{eq:iqr_inferior}
+\end{equation}
+
+\begin{equation}
+    L_{\mathrm{sup}} = Q_3 + 1{,}5 \cdot IQR
+    \label{eq:iqr_superior}
+\end{equation}
+
+Os valores situados fora desses limites são considerados potenciais outliers.
+
+\subsubsection{Winsorização}\label{sec:winsorizacao}
+
+A Winsorização é uma técnica estatística de tratamento de outliers que consiste na substituição dos valores extremos por valores menos extremos, definidos a partir de critérios estatísticos. A Winsorização permite reduzir a influência dos valores atípicos sobre a distribuição dos dados, preservando a quantidade original de registros~\cite{Abuzaid2024}. A técnica pode ser representada pela Equação~\eqref{eq:winsorizacao}:
+
+\begin{equation}
+    x'_{ij} =
+    \begin{cases}
+        L_j, & x_{ij} < L_j \\
+        x_{ij}, & L_j \leq x_{ij} \leq U_j \\
+        U_j, & x_{ij} > U_j
+    \end{cases}
+    \label{eq:winsorizacao}
+\end{equation}
+
+em que:
+\begin{itemize}
+    \item $x_{ij}$: valor original do atributo $j$ do registro $i$;
+    \item $x'_{ij}$: valor do atributo após a Winsorização;
+    \item $L_j$: limite inferior estabelecido para o atributo $j$;
+    \item $U_j$: limite superior estabelecido para o atributo $j$.
+\end{itemize}
+
+Os valores compreendidos entre os limites estabelecidos permanecem inalterados.
+
+\subsubsection{Isolation Forest}\label{sec:isolationforest}
+O Isolation Forest é uma técnica de aprendizado de máquina não supervisionado destinada à detecção de outliers por meio de árvores de particionamento aleatório. Seu funcionamento fundamenta-se na premissa de que registros atípicos tendem a ser isoladas com um menor número de particionamentos~\cite{Liu2012}. A partir desse princípio, os autores definem um escore de anomalia, conforme a Equação~\eqref{eq:isolation_forest}.
+
+\begin{equation}
+    s(x,n) = 2^{-\frac{E(h(x))}{c(n)}}
+    \label{eq:isolation_forest}
+\end{equation}
+
+Em que:
+\begin{itemize}
+    \item $s(x,n)$: escore de anomalia da observação $x$;
+    \item $h(x)$: comprimento do caminho necessário para 
+          isolar a observação;
+    \item $E(h(x))$: comprimento médio do caminho nas 
+          árvores de isolamento;
+    \item $c(n)$: fator de normalização do comprimento 
+          do caminho;
+    \item $n$: quantidade de observações da amostra 
+          utilizada na construção da árvore.
+\end{itemize}
+
+Quanto mais próximo de 1 estiver o escore original, maior será a indicação de que a observação é anômala.
+
+\subsubsection{Local Outlier Factor (LOF)}\label{sec:lof}
+O Local Outlier Factor (LOF) é uma técnica de detecção de outliers fundamentada na densidade local dos registros do conjunto de dados. Seu princípio de funcionamento consiste 
+em comparar a densidade local de cada registro com a de seus registros vizinhos, considerando a proximidade entre eles no espaço de atributos. A partir dessa comparação, é atribuído a cada registro um escore que representa seu grau de anomalia. Registros que apresentam densidade local 
+significativamente inferior à de seus vizinhos possuem maior potencial de serem identificados como outliers~\cite{Breunig2000}.
+
+A principal característica do LOF é a capacidade de identificar valores atípicos em conjuntos de dados que apresentam regiões com diferentes densidades, sem exigir a definição prévia dos agrupamentos. O fator de anomalia local pode ser representado pela seguinte Equação~\eqref{eq:lof}:
+
+\begin{equation}
+    LOF_k(p) =
+    \frac{1}{|N_k(p)|}
+    \sum_{o \in N_k(p)}
+    \frac{lrd_k(o)}{lrd_k(p)}
+    \label{eq:lof}
+\end{equation}
+
+Em que:
+\begin{itemize}
+    \item $LOF_k(p)$: fator de anomalia local da observação $p$;
+    \item $k$: parâmetro que determina a vizinhança;
+    \item $N_k(p)$: conjunto de vizinhos da observação $p$;
+    \item $|N_k(p)|$: quantidade de observações na vizinhança de $p$;
+    \item $lrd_k(p)$: densidade de alcançabilidade local da
+          observação $p$;
+    \item $lrd_k(o)$: densidade de alcançabilidade local da
+          observação vizinha $o$.
+\end{itemize}
+
+Os registros identificados como outliers pelo LOF foram removidos das amostras experimentais.
+
+\subsection{Algoritmos de agrupamento}
+Para a realização dos experimentos, foram selecionados três algoritmos fundamentados em diferentes estratégias de agrupamento: K-Means, DBSCAN e BIRCH. A escolha do K-Means e do DBSCAN justifica-se por sua ampla utilização na literatura e também no estado da arte. A seleção do BIRCH ocorreu após a realização de testes preliminares, nos quais se verificou sua adequação às condições experimentais e aos recursos computacionais disponíveis para os experimentos.
+
+O K-Means é um algoritmo de agrupamento baseado em centroides, cujo objetivo consiste em organizar os registros da base de dados em uma quantidade previamente definida de grupos, buscando minimizar a soma dos quadrados das distâncias entre os registros e os centroides dos respectivos grupos. Seu funcionamento envolve um processo iterativo de atribuição de cada 
+registro ao centroide mais próximo, seguido da atualização dos centroides com base nos registros pertencentes a cada grupo, até que seja atingido um critério de convergência~\cite{Jain2010,Steinley2006}.
+
+O DBSCAN (Density-Based Spatial Clustering of Applications with Noise) é um algoritmo de agrupamento fundamentado na densidade dos registros da base de dados. Seu princípio de funcionamento consiste na identificação de regiões com elevada concentração de registros no espaço de atributos, considerando dois parâmetros principais: o raio de vizinhança $(\varepsilon)$ e a quantidade mínima de registros necessária nessa vizinhança (MinPts) para caracterizar um ponto central. Diferentemente dos algoritmos baseados em centroides, o DBSCAN não exige a definição prévia da quantidade de agrupamentos, permitindo identificar grupos com formatos arbitrários e registros classificados como ruído~\cite{Ester1996,Schubert2017}.
+
+O BIRCH (Balanced Iterative Reducing and Clustering using Hierarchies) é um algoritmo de agrupamento baseado em uma abordagem hierárquica e incremental, desenvolvido para o processamento de grandes volumes de dados. Seu princípio de funcionamento consiste na sumarização das características dos registros da base de dados por meio de uma estrutura denominada Clustering Feature Tree (CF-Tree). Essa estrutura armazena informações estatísticas que representam conjuntos de registros similares de forma compacta, buscando reduzir o consumo de memória e o custo computacional durante o processo de agrupamento~\cite{Zhang1996,Zhang1997}.
+
+
+\subsection{Configuração dos experimentos}
+O planejamento experimental considerou três fatores principais: tamanho da amostra, técnica de tratamento de outliers e algoritmo de agrupamento. A combinação desses fatores resultou em 90 configurações experimentais distintas. A Figura~\ref{fig:cenario} apresenta  composição dessas configurações.
+
+\begin{figure}[htbp]
+    \centering
+      \includegraphics[width=0.5\textwidth]{cenario.png}
+    \caption{Composição das configurações experimentais da pesquisa.}
+    \label{fig:cenario}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+O protocolo experimental foi dividido em duas etapas: a avaliação individual dos algoritmos de agrupamento e a comparação entre as modalidades de execução sequencial e paralela.
+
+No K-Means, foram realizadas repetições mantendo-se a mesma configuração e semente aleatória. No BIRCH, foram utilizadas diferentes ordenações dos registros, permitindo investigar a sensibilidade do algoritmo à ordem de inserção. No DBSCAN, a manutenção dos dados e dos parâmetros possibilitou avaliar o desempenho sob condições fixas de agrupamento.
+
+
+\subsection{Estratégias de execução sequencial e paralela}
+\label{sec:estrategiaseqpar}
+Na execução sequencial, as tarefas foram executadas sucessivamente por um único fluxo de processamento. Na execução paralela, as mesmas tarefas foram distribuídas entre dois processos, preservando os dados de entrada e os parâmetros dos algoritmos. A Figura~\ref{fig:paraseq} apresenta as estratégias de execução sequencial e paralela:
+
+\FloatBarrier
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{paraseq.png}
+    \caption{Representação das estratégias de execução
+             sequencial e paralela.}
+    \label{fig:paraseq}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+\FloatBarrier
+
+Na implementação paralela utilizou processos trabalhadores persistentes e mecanismos de compartilhamento de memória, reduzindo a necessidade de inicialização repetida dos processos e a transferência redundante dos dados.
+
+O protocolo padrão do benchmark considerou 30 tarefas independentes e três repetições por configuração experimental. Entretanto, devido às restrições computacionais associadas ao DBSCAN, os experimentos com 20.000 e 50.000 registros utilizaram duas tarefas e uma repetição. A Tabela~\ref{tab:configuracao_paralelismo} apresenta as configurações dos experimentos do paralelismo:
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Configuração dos experimentos de paralelismo}
+    \label{tab:configuracao_paralelismo}
+
+    \begin{tabular}{llrr}
+        \toprule
+        \textbf{Algoritmo} & \textbf{Amostras} &
+        \textbf{Tarefas} & \textbf{Repetições} \\
+        \midrule
+        K-Means & Todas & 30 & 3 \\
+        BIRCH & Todas & 30 & 3 \\
+        DBSCAN & 1.000 a 10.000 & 30 & 3 \\
+        DBSCAN & 20.000 e 50.000 & 2 & 1 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+\FloatBarrier
+
+O protocolo resultou em 246 comparações entre as modalidades de execução, distribuídas entre os 90 grupos experimentais. Ressalta-se que a estratégia adotada não corresponde à paralelização interna dos algoritmos de agrupamento, mas à execução simultânea de tarefas independentes. Os tempos registrados no benchmark excluíram os custos de inicialização e aquecimento dos processos trabalhadores. Dessa forma, a avaliação concentrou-se no processamento da carga de trabalho após a preparação da infraestrutura de execução.
+
+\subsection{Configuração dos parâmetros experimentais}
+Os parâmetros experimentais foram definidos considerando as particularidades de cada técnica de tratamento de outliers e algoritmo de agrupamento, visando estabelecer condições consistentes de comparação e reprodutibilidade. A Tabela~\ref{tab:parametros_outliers} apresenta as configurações adotadas para o tratamento de outliers.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Configuração dos parâmetros das técnicas 
+             de tratamento de outliers}
+    \label{tab:parametros_outliers}
+
+    \begin{tabularx}{\textwidth}{l X r}
+        \toprule
+        \textbf{Técnica} & \textbf{Parâmetro} & 
+        \textbf{Valor} \\
+        \midrule
+        Z-Score & Limite do escore absoluto & 3 \\
+        IQR & Multiplicador do intervalo interquartil & 1,5 \\
+        Winsorização & Percentil inferior & 5\% \\
+        Winsorização & Percentil superior & 95\% \\
+        Isolation Forest & Contaminação & 0,05 \\
+        Isolation Forest & Número de árvores & 100 \\
+        Isolation Forest & Semente aleatória & 42 \\
+        LOF & Contaminação & 0,05 \\
+        LOF & Número de vizinhos & 100 \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+\FloatBarrier
+
+Para o Isolation Forest e o LOF, foi estabelecida uma taxa de contaminação de 5\%, permitindo que ambas as técnicas removessem proporções equivalentes de registros, embora utilizassem estratégias distintas para a identificação de outliers. Ressalta-se que esse percentual constitui uma definição experimental, não representando necessariamente a proporção real de anomalias presentes na base de dados.
+
+No caso do LOF, foram realizados testes preliminares considerando 20, 30, 50 e 100 vizinhos, sendo selecionada a configuração de 100 vizinhos para os experimentos definitivos.
+
+Para os algoritmos de agrupamento, a definição dos parâmetros foi realizada considerando as particularidades de cada abordagem. A Tabela~\ref{tab:parametros_agrupamento} apresenta os parâmetros dos algoritmos de agrupamento:
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Configuração dos parâmetros dos algoritmos 
+             de agrupamento}
+    \label{tab:parametros_agrupamento}
+
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        \textbf{Algoritmo} & \textbf{Parâmetro} & 
+        \textbf{Valor} \\
+        \midrule
+        K-Means & Número de clusters ($K$) & 4 \\
+        K-Means & Semente aleatória & Fixa \\
+        DBSCAN & Raio de vizinhança ($\varepsilon$) & 
+        Conforme a amostra \\
+        DBSCAN & Número mínimo de pontos ($MinPts$) & 
+        Conforme a amostra \\
+        BIRCH & Threshold & 2,0 \\
+        BIRCH & Branching factor & 50 \\
+        BIRCH & \texttt{n\_clusters} & None \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+\FloatBarrier
+
+Para o K-Means, foram conduzidos experimentos preliminares no cenário original (C1), considerando valores de \(K\) entre 2 e 10 para os cinco tamanhos de amostra. A seleção foi fundamentada nos resultados das métricas Silhouette, Davies-Bouldin e Calinski-Harabasz, sendo definido \(K=4\) para a realização dos experimentos.
+
+Para o DBSCAN, foram avaliadas diferentes combinações dos parâmetros \(\varepsilon\) e \(MinPts\), considerando a qualidade dos agrupamentos, a quantidade de clusters produzidos, a proporção de registros classificados como ruído, a concentração das observações no maior agrupamento e a viabilidade computacional. Diferentemente do K-Means, foram estabelecidas configurações específicas para cada tamanho de amostra.
+
+No BIRCH, foram definidos parâmetros relacionados à construção da estrutura hierárquica CF-Tree (Clustering Feature Tree), permitindo que a quantidade de agrupamentos fosse determinada pelo próprio algoritmo, sem estabelecer previamente um número fixo de clusters.
+
+Após a definição dos parâmetros dos algoritmos de agrupamento, suas configurações foram mantidas entre os seis cenários experimentais de cada tamanho de amostra, evitando que alterações na parametrização interferissem na avaliação dos efeitos das técnicas de tratamento de outliers. As mesmas configurações também foram utilizadas nas execuções sequenciais e paralelas, estabelecendo condições equivalentes para a comparação do desempenho computacional e dos agrupamentos produzidos.
+
+\subsection{Métricas de avaliação}
+A avaliação experimental contemplou três dimensões: qualidade dos agrupamentos, estabilidade das partições e desempenho computacional.
+
+\subsubsection{Qualidade dos agrupamentos}
+O coeficiente de Silhouette é uma métrica de validação interna utilizada para avaliar a qualidade dos agrupamentos, considerando a coesão das observações pertencentes ao mesmo grupo e a separação em relação aos demais agrupamentos. A partir desses critérios, torna-se possível avaliar a adequação das observações aos respectivos grupos~\cite{Chaudhry2023}. A equação é representada por: 
+
+\begin{equation}
+    s(i) = \frac{b(i) - a(i)}
+    {\max\{a(i), b(i)\}}
+    \label{eq:silhouette}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $s(i)$: coeficiente de Silhouette da observação $i$;
+    \item $a(i)$: distância média entre a observação $i$
+          e as demais observações pertencentes ao mesmo
+          agrupamento;
+    \item $b(i)$: menor distância média entre a observação
+          $i$ e as observações de cada um dos demais
+          agrupamentos.
+\end{itemize}
+
+O índice de Davies-Bouldin, proposto por Davies e Bouldin~\cite{Davies1979}, é uma métrica de validação interna utilizada para avaliar a qualidade dos agrupamentos, considerando a dispersão das observações dentro de cada grupo e a separação entre os respectivos centroides. Seu princípio de funcionamento consiste em calcular a similaridade entre cada agrupamento e aquele que apresenta maior similaridade com ele. Dessa forma, valores menores do índice indicam agrupamentos mais compactos e bem separados. A Equação é representada por:
+
+\begin{equation}
+    DB = \frac{1}{K}
+    \sum_{i=1}^{K}
+    \max_{j \neq i}
+    \left(
+        \frac{S_i + S_j}{M_{ij}}
+    \right)
+    \label{eq:davies_bouldin}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $DB$: índice de Davies-Bouldin;
+    \item $K$: quantidade de agrupamentos;
+    \item $i$ e $j$: índices dos agrupamentos analisados;
+    \item $S_i$: medida de dispersão interna do
+          agrupamento $i$;
+    \item $S_j$: medida de dispersão interna do
+          agrupamento $j$;
+    \item $M_{ij}$: distância entre os centroides dos
+          agrupamentos $i$ e $j$.
+\end{itemize}
+
+O índice de Calinski-Harabasz é uma métrica de validação interna que avalia a qualidade dos agrupamentos a partir da relação entre a dispersão das observações entre os grupos e a dispersão interna de cada grupo, considerando também a quantidade de observações e de agrupamentos. Valores mais elevados do índice indicam agrupamentos com maior coesão interna e maior separação entre os grupos~\cite{Chaudhry2023}. A equação é representada por:
+
+\begin{equation}
+    CH = \frac{\operatorname{tr}(B_K)}
+              {\operatorname{tr}(W_K)}
+    \times \frac{N-K}{K-1}
+    \label{eq:calinski_harabasz}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $CH$: índice de Calinski-Harabasz;
+    \item $B_K$: matriz de dispersão entre os agrupamentos;
+    \item $W_K$: matriz de dispersão interna dos agrupamentos;
+    \item $\operatorname{tr}(B_K)$: traço da matriz de
+          dispersão entre os agrupamentos;
+    \item $\operatorname{tr}(W_K)$: traço da matriz de
+          dispersão interna dos agrupamentos;
+    \item $N$: quantidade total de observações;
+    \item $K$: quantidade de agrupamentos.
+\end{itemize}
+
+Valores mais elevados dos índices Silhouette e Calinski-Harabasz e menores valores do índice Davies-Bouldin indicam resultados mais satisfatórios segundo os respectivos critérios de validação.
+
+\subsubsection{Estabilidade e concordância dos agrupamentos}
+O Adjusted Rand Index (ARI) é uma métrica utilizada para avaliar o grau de concordância entre duas partições de um mesmo conjunto de dados. Seu princípio de funcionamento consiste na comparação de pares de registros, verificando se foram atribuídos aos mesmos grupos ou a grupos distintos nas partições comparadas. Diferentemente do índice de Rand original, o ARI incorpora um ajuste que considera a concordância esperada ao acaso, sendo o valor igual a 1 indicativo de equivalência entre os agrupamentos~\cite{Hubert1985}. Essa métrica é representada pela Equação~\ref{eq:ari}:
+
+\begin{equation}
+    ARI = \frac{RI - E[RI]}
+    {\max(RI) - E[RI]}
+    \label{eq:ari}
+\end{equation}
+
+Neste trabalho, o ARI foi utilizado para verificar a equivalência dos agrupamentos produzidos nas execuções sequenciais e paralelas, com o objetivo de avaliar se a estratégia de paralelização empregada influenciou a composição dos grupos gerados pelos algoritmos de agrupamento.
+
+\subsubsection{Desempenho computacional}
+A avaliação do desempenho computacional tem como objetivo investigar a influência das diferentes técnicas de tratamento de outliers sobre o custo temporal dos algoritmos K-Means, DBSCAN e BIRCH, considerando diferentes volumes de dados e estratégias de execução sequencial e paralela.
+
+Para essa avaliação, foram utilizadas três métricas: tempo de execução, speedup e eficiência computacional. O tempo de execução corresponde ao intervalo necessário para o processamento das tarefas de agrupamento, permitindo analisar o comportamento dos algoritmos diante dos diferentes tamanhos de amostras e cenários de tratamento de outliers.
+
+O \textit{speedup} é uma métrica de desempenho computacional utilizada para quantificar os ganhos 
+proporcionados pela execução paralela em relação à execução sequencial. Seu cálculo é realizado a partir da razão entre o tempo necessário para executar determinada carga de trabalho de forma sequencial e o tempo necessário para executar a mesma carga de trabalho de forma paralela~\cite{Sun1991}. A formula matemática dessa métrica é apresentada na 
+Equação~\eqref{eq:speedup}.
+
+\begin{equation}
+    S_p = \frac{T_s}{T_p}
+    \label{eq:speedup}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $S_p$: ganho de desempenho obtido com a 
+    utilização de $p$ recursos de processamento;
+
+    \item $T_s$: tempo de execução sequencial;
+
+    \item $T_p$: tempo de execução paralela;
+
+    \item $p$: número de recursos de processamento 
+    utilizados, correspondente a dois processos no 
+    contexto deste trabalho.
+\end{itemize}
+
+A eficiência paralela é uma métrica de desempenho computacional utilizada para avaliar o aproveitamento dos recursos de processamento empregados na execução paralela. Seu cálculo é realizado a partir da razão entre o speedup obtido e a quantidade de recursos de 
+processamento utilizados~\cite{Grama1993}. Neste trabalho, a eficiência paralela foi expressa em valores percentuais, conforme apresentado na Equação~\eqref{eq:eficiencia}.
+
+\begin{equation}
+    E_p = \frac{S_p}{p} \times 100
+    \label{eq:eficiencia}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $E_p$: eficiência paralela expressa em 
+    percentual;
+
+    \item $S_p$: speedup obtido na execução paralela;
+
+    \item $p$: quantidade de recursos de processamento 
+    utilizados, correspondente a dois processos no 
+    contexto deste trabalho.
+\end{itemize}
+
+A aplicação conjunta dessas métricas permite avaliar o desempenho computacional dos algoritmos de agrupamento sob diferentes perspectivas, considerando tanto a influência das técnicas de tratamento de outliers e dos volumes de dados sobre o tempo de execução quanto os 
+ganhos de desempenho e a eficiência proporcionados pela execução paralela de tarefas independentes.
+
+\subsection{Ambiente computacional}
+Os experimentos foram desenvolvidos utilizando a linguagem Python, em um ambiente computacional com recursos limitados, permitindo investigar a viabilidade da estratégia proposta em uma arquitetura convencional de processamento. A Tabela~\ref{tab:ambiente_computacional} apresenta o resumo dos recursos de hardware e software utilizado:
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Ambiente computacional utilizado}
+    \label{tab:ambiente_computacional}
+
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Componente} & \textbf{Especificação} \\
+        \midrule
+        Processador & Intel Celeron N4500 \\
+        Núcleos físicos & 2 \\
+        Memória RAM & 4 GB \\
+        Sistema operacional & Windows \\
+        Linguagem & Python \\
+        Ambiente de desenvolvimento & Visual Studio Code \\
+        Processos paralelos & 2 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+\FloatBarrier
+
+As principais bibliotecas utilizadas no desenvolvimento são apresentadas na Tabela~\ref{tab:bibliotecas_utilizadas}:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Bibliotecas utilizadas}
+    \label{tab:bibliotecas_utilizadas}
+    \begin{tabularx}{\linewidth}{l X}
+        \toprule
+        \textbf{Biblioteca} & \textbf{Finalidade} \\
+        \midrule
+        pandas & Manipulação e preparação dos dados \\
+        NumPy & Operações numéricas \\
+        scikit-learn & Pré-processamento, agrupamento e métricas \\
+        SciPy & Operações estatísticas \\
+        Matplotlib & Visualização dos resultados \\
+        concurrent.futures & Gerenciamento das tarefas paralelas \\
+        multiprocessing & Processos e compartilhamento de memória \\
+        time & Medição dos tempos \\
+        psutil & Monitoramento de recursos computacionais \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria.}
+\end{table}
+
+A implementação\footnote{Código-fonte disponível no
+\href{https://github.com/edmaryokome/projetoBDUnesp}
+{repositório GitHub do projeto}.} foi organizada de maneira modular, separando os procedimentos de carregamento, pré-processamento, tratamento de outliers, agrupamento, execução dos experimentos e consolidação dos resultados.
+
+Essa organização possibilitou a reutilização das configurações experimentais, a coleta automatizada das métricas e o registro dos resultados em arquivos CSV e metadados em formato JSON, contribuindo para a reprodutibilidade dos experimentos.
+
+
+
+\section{Resultados e discussões}\label{sec:results}
+Esta seção apresenta e discute os efeitos das técnicas de tratamento de outliers sobre o volume de dados, a qualidade e a estabilidade dos agrupamentos, o desempenho computacional dos algoritmos e os ganhos proporcionados pelo paralelismo por tarefas independentes.
+
+\subsection{Impacto do tratamento de outliers sobre os dados}
+Após a adequação do pré-processamento descrita na subseção~\ref{sec:preprocessamento}, a base de dados passou de 2.075.259 para 2.049.280 registros. Na amostra de 50.000 observações, o maior grupo de registros idênticos foi reduzido de 635 para 13 registros, eliminando os avisos anteriormente identificados durante a execução do LOF. A Tabela~\ref{tab:percentual_remocao} apresenta o percentual médio de registros removidos por tratamento.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Percentual médio de registros removidos por tratamento}
+    \label{tab:percentual_remocao}
+    \begin{tabular}{llr}
+        \toprule
+        \textbf{Cenário} & \textbf{Tratamento} &
+        \textbf{Remoção média} \\
+        \midrule
+        C1 & Original         & 0,00\%  \\
+        C2 & Z-Score          & 6,71\%  \\
+        C3 & IQR              & 15,70\% \\
+        C4 & Winsorização     & 0,00\%  \\
+        C5 & Isolation Forest & 5,00\%  \\
+        C6 & LOF              & 5,00\%  \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria, a partir
+    dos resultados experimentais.}
+\end{table}
+
+O IQR apresentou a maior redução média de registros, seguido pelo Z-Score. Os percentuais de remoção observados no Isolation Forest e no LOF decorreram da taxa de contaminação estabelecida experimentalmente, enquanto a winsorização preservou a quantidade original de observações.
+
+Esses resultados evidenciam que as técnicas de tratamento produziram conjuntos de dados com diferentes quantidades efetivas de registros. Consequentemente, as diferenças observadas no desempenho computacional devem ser interpretadas considerando tanto a redução do volume quanto as possíveis alterações na distribuição dos dados.
+
+\subsection{Qualidade e estabilidade dos agrupamentos}
+A avaliação da qualidade dos agrupamentos considerou os índices Silhouette, Davies-Bouldin e Calinski-Harabasz, tomando como referência os resultados obtidos no cenário original. As subseções seguintes apresentam os efeitos dos tratamentos de outliers sobre a qualidade e a estabilidade dos agrupamentos produzidos por cada algoritmo.
+
+\subsubsection{Análise dos resultados do K-Means}
+A Tabela~\ref{tab:frequencia_melhoria_kmeans} apresenta a frequência de melhoria dos índices de qualidade para o K-Means.
+
+\begin{table}[htbp]
+\centering
+\caption{Frequência de melhoria dos índices de qualidade
+em relação ao cenário original para o K-Means.}
+\label{tab:frequencia_melhoria_kmeans}
+
+\begin{tabular}{lccc}
+\toprule
+Tratamento & Silhouette $\uparrow$ &
+Davies-Bouldin $\downarrow$ &
+Calinski-Harabasz $\uparrow$ \\
+\midrule
+Z-Score          & 0/5 & 0/5 & 0/5 \\
+IQR              & 0/5 & 0/5 & 0/5 \\
+Winsorização     & 0/5 & 0/5 & \textbf{5/5} \\
+Isolation Forest & 0/5 & 0/5 & 0/5 \\
+LOF              & \textbf{3/5} & \textbf{4/5} & 4/5 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip
+{\footnotesize\textit{Fonte: elaboração própria,
+a partir dos resultados experimentais.}}
+\end{table}
+
+Entre os tratamentos avaliados, o LOF apresentou melhorias mais abrangentes nos índices de qualidade, enquanto a winsorização favoreceu exclusivamente o índice Calinski-Harabasz. Os demais tratamentos não superaram o cenário original nas métricas consideradas. A divergência entre os índices evidencia que os efeitos do tratamento de outliers dependem dos critérios utilizados para avaliar a qualidade das partições.
+
+Nas 30 repetições realizadas para cada configuração experimental, não foram observadas variações nos índices de qualidade, indicando repetibilidade dos resultados sob as condições fixas de inicialização adotadas.
+
+\subsubsection{Análise dos resultados do DBSCAN}
+\label{sec:analise_dbscan}
+
+Os resultados referentes ao DBSCAN são apresentados na Tabela~\ref{tab:frequencia_melhoria_dbscan}.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Frequência de melhoria dos índices de qualidade
+    em relação ao cenário original para o DBSCAN.}
+    \label{tab:frequencia_melhoria_dbscan}
+
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Tratamento} & 
+        \textbf{Silhouette} $\uparrow$ &
+        \textbf{Davies-Bouldin} $\downarrow$ &
+        \textbf{Calinski-Harabasz} $\uparrow$ \\
+        \midrule
+        Z-Score          & 0/5 & 2/5 & \textbf{4/5} \\
+        IQR              & \textbf{3/5} & 3/5 & 2/5 \\
+        Winsorização     & 0/5 & 2/5 & 2/5 \\
+        Isolation Forest & 1/5 & 1/5 & 2/5 \\
+        LOF              & 1/5 & \textbf{4/5} & 3/5 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize\textit{Fonte: elaboração própria, 
+    a partir dos resultados experimentais.}}
+\end{table}
+
+\FloatBarrier
+
+Diferentemente do K-Means, nenhuma técnica apresentou a maior frequência de melhoria simultaneamente nos três índices avaliados. O IQR destacou-se no índice Silhouette, o LOF no Davies-Bouldin e o Z-Score no Calinski-Harabasz, evidenciando a influência dos critérios de validação sobre a avaliação dos tratamentos.
+
+Os tratamentos de outliers influenciaram a quantidade de agrupamentos e o percentual de registros classificados como ruído pelo DBSCAN. Embora todos os tratamentos tenham reduzido o percentual de ruído nos cinco tamanhos de amostras, essa redução não implicou necessariamente melhorias nos índices de qualidade, evidenciando a influência das alterações na distribuição e na densidade dos dados.
+
+Em relação à concordância dos agrupamentos, o Isolation Forest apresentou valores de ARI iguais ou superiores a 0,9999 nos cinco tamanhos de amostras, considerando os registros em comum com o cenário original. Esse comportamento indica elevada concordância entre as partições comparadas, mesmo após a aplicação do tratamento de outliers.
+
+\subsubsection{Análise dos resultados do BIRCH}
+Em determinadas configurações experimentais, o BIRCH produziu um único agrupamento, impossibilitando o cálculo dos índices Silhouette, Davies-Bouldin e Calinski-Harabasz. A Tabela~\ref{tab:agrupamentos_unicos_birch} apresenta a frequência dessa ocorrência nos seis cenários avaliados.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Frequência de formação de um único
+    agrupamento nas execuções do BIRCH.}
+    \label{tab:agrupamentos_unicos_birch}
+
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Tratamento} &
+        \textbf{Frequência} &
+        \textbf{Percentual} \\
+        \midrule
+        Original         & 0/150   & 0,00\% \\
+        Z-Score          & 41/150  & 27,33\% \\
+        IQR              & \textbf{106/150}
+                         & \textbf{70,67\%} \\
+        Winsorização     & 6/150   & 4,00\% \\
+        Isolation Forest & 0/150   & 0,00\% \\
+        LOF              & 0/150   & 0,00\% \\
+        \midrule
+        Total            & 153/900 & 17,00\% \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize\textit{Fonte: elaboração própria,
+    a partir dos resultados experimentais.}}
+\end{table}
+
+\FloatBarrier
+
+Diferentemente dos algoritmos K-Means e DBSCAN, verificou-se que determinados tratamentos de outliers influenciaram a capacidade do BIRCH de produzir múltiplos agrupamentos. O IQR apresentou a maior frequência de formação de um único agrupamento, correspondendo a 70,67\% das execuções, seguido pelo Z-Score, com 27,33\%, e pela Winsorização, com 4,00\%. Nos cenários original, Isolation Forest e LOF, não foram observadas execuções com a formação de um único agrupamento.
+
+Esses resultados sugerem que as alterações promovidas pelos tratamentos de outliers na distribuição dos dados podem influenciar a construção da estrutura hierárquica do BIRCH, restringindo a avaliação dos índices de qualidade às execuções que produziram partições válidas.
+
+Em relação à estabilidade dos agrupamentos, a avaliação foi realizada por meio do índice ARI, considerando diferentes ordens de apresentação dos registros. O IQR apresentou os maiores valores médios de ARI válido nas amostras de 5.000 e 10.000 registros, enquanto a Winsorização se destacou nas amostras de 20.000 e 50.000 registros. Entretanto, os resultados obtidos com o IQR devem ser interpretados com cautela, devido à elevada frequência de execuções que produziram apenas um agrupamento.
+
+\subsection{Influência dos tratamentos no desempenho computacional sequencial}
+O aumento do volume de dados esteve geralmente associado ao crescimento do tempo de execução. Entretanto, os tratamentos de outliers produziram comportamentos distintos entre os algoritmos, conforme apresentado na Tabela~\ref{tab:variacao_tempo_sequencial} para a amostra de 50.000 registros. 
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Variação percentual do tempo sequencial em
+    relação ao cenário original}
+    \label{tab:variacao_tempo_sequencial}
+
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Tratamento} & \textbf{K-Means} &
+        \textbf{DBSCAN} & \textbf{BIRCH} \\
+        \midrule
+        Z-Score          & $+65{,}80\%$ & $-43{,}90\%$ & $-23{,}34\%$ \\
+        IQR              & $-1{,}40\%$  & $-57{,}32\%$ & $-24{,}31\%$ \\
+        Winsorização     & $-6{,}92\%$  & $-45{,}22\%$ & $-20{,}69\%$ \\
+        Isolation Forest & $+1{,}00\%$  & $-15{,}65\%$ & $-25{,}67\%$ \\
+        LOF              & $-34{,}10\%$ & $+18{,}48\%$ & $-23{,}69\%$ \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize\textit{Fonte: elaboração própria,
+    a partir dos resultados experimentais.}}
+\end{table}
+
+\FloatBarrier
+
+No K-Means, o Z-Score apresentou aumento de 65,80\% no tempo de execução, apesar da redução da quantidade de registros. Em contrapartida, o LOF apresentou redução de 34,10\%. Esse comportamento sugere que o custo computacional do K-Means não depende exclusivamente da quantidade de registros, podendo também ser influenciado pela distribuição dos dados, pela inicialização dos centroides e pelo número de iterações necessárias para a convergência.
+
+No DBSCAN, o IQR apresentou a maior redução do tempo de execução, correspondente a 57,32\%. Por outro lado, o LOF apresentou aumento de 18,48\%, mesmo removendo 5\% dos registros. Essa diferença pode estar relacionada às alterações nas estruturas de vizinhança e densidade utilizadas pelo algoritmo, embora sejam necessárias análises complementares para confirmar essa hipótese.
+
+No BIRCH, todos os tratamentos apresentaram redução do tempo sequencial na maior amostra. A maior redução foi observada com Isolation Forest, atingindo 25,67\%, seguido pelo IQR, com 24,31\%. Um resultado particularmente relevante foi observado com a winsorização, que reduziu o tempo de execução dos três algoritmos sem alterar a quantidade de registros.
+
+\subsection{Análise do speedup e da eficiência}
+Os três algoritmos apresentaram speedup agregado superior a 1 e eficiência paralela superior a 80\% em todos os volumes avaliados. O maior ganho foi observado no DBSCAN, com speedup de 2,263 na amostra de 1.000 registros. Também foram identificados ganhos superlineares em determinadas configurações do K-Means e do BIRCH. Entretanto, o aumento do volume de dados não proporcionou ganhos monotônicos de paralelismo, indicando que o desempenho depende das características dos algoritmos e das condições experimentais. A Tabela~\ref{tab:speedup_eficiencia_paralela} apresenta o Speedup agregado e eficiência paralela por algoritmo e tamanho de amostra.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Speedup agregado e eficiência paralela por 
+    algoritmo e tamanho de amostra}
+    \label{tab:speedup_eficiencia_paralela}
+
+    \begin{tabular}{rcccccc}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{K-Means}}
+        & \multicolumn{2}{c}{\textbf{DBSCAN}}
+        & \multicolumn{2}{c}{\textbf{BIRCH}} \\
+
+        \cmidrule(lr){2-3}
+        \cmidrule(lr){4-5}
+        \cmidrule(lr){6-7}
+
+        \textbf{Registros} &
+        \textbf{Speedup} & \textbf{Eficiência} &
+        \textbf{Speedup} & \textbf{Eficiência} &
+        \textbf{Speedup} & \textbf{Eficiência} \\
+        \midrule
+
+        1.000  & 1,874 & 93,70\% 
+               & 2,263 & 113,15\% 
+               & 1,698 & 84,90\% \\
+
+        5.000  & 1,812 & 90,60\% 
+               & 2,014 & 100,70\% 
+               & 2,112 & 105,60\% \\
+
+        10.000 & 2,108 & 105,40\% 
+               & 1,915 & 95,75\% 
+               & 2,017 & 100,85\% \\
+
+        20.000 & 1,944 & 97,20\% 
+               & 1,971$^{*}$ & 98,55\% 
+               & 1,920 & 96,00\% \\
+
+        50.000 & 1,684 & 84,20\% 
+               & 1,808$^{*}$ & 90,40\% 
+               & 1,875 & 93,75\% \\
+
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize\textit{Fonte: elaboração própria.}}
+\end{table}
+
+\FloatBarrier
+
+Na amostra de 50.000 registros, a execução paralela proporcionou reduções no tempo de processamento de 40,62\%, 44,69\% e 46,67\% para o K-Means, o DBSCAN e o BIRCH, respectivamente. A interpretação dos resultados do DBSCAN deve considerar a configuração experimental diferenciada adotada para os maiores volumes de dados.
+
+
+\subsection{Equivalência dos agrupamentos nas execuções sequenciais e paralelas}
+A equivalência dos agrupamentos produzidos nas execuções sequenciais e paralelas foi avaliada por meio do Adjusted Rand Index (ARI), considerando o protocolo experimental descrito na subseção  ~\ref{sec:estrategiaseqpar}.
+
+Os resultados demonstraram que todas as 246 comparações experimentais apresentaram ARI mínimo igual a 1,0000, indicando equivalência entre as partições produzidas nas duas modalidades de execução. A Tabela~\ref{tab:ari_minimo} apresenta a síntese dos resultados para os diferentes algoritmos e volumes de dados.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{ARI mínimo entre as execuções sequenciais e paralelas}
+    \label{tab:ari_minimo}
+    \begin{tabular}{rrrr}
+        \toprule
+        \textbf{Volume de dados} &
+        \textbf{K-Means} &
+        \textbf{DBSCAN} &
+        \textbf{BIRCH} \\
+        \midrule
+        1.000  & 1,0000 & 1,0000 & 1,0000 \\
+        5.000  & 1,0000 & 1,0000 & 1,0000 \\
+        10.000 & 1,0000 & 1,0000 & 1,0000 \\
+        20.000 & 1,0000 & 1,0000 & 1,0000 \\
+        50.000 & 1,0000 & 1,0000 & 1,0000 \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria, a partir
+    dos resultados experimentais.}
+\end{table}
+
+\FloatBarrier
+
+A equivalência observada é consistente com a estratégia de paralelismo adotada, na qual a distribuição das tarefas entre processos distintos não modifica as implementações internas dos algoritmos de agrupamento. Dessa forma, os ganhos de desempenho foram obtidos sem alterar a composição das partições produzidas nas condições experimentais avaliadas.
+
+\subsection{Discussão geral dos resultados}
+
+A análise integrada dos resultados evidencia que os benefícios proporcionados pelo tratamento de outliers não são uniformes entre os algoritmos de agrupamento. As alterações promovidas na quantidade e na distribuição dos registros podem influenciar simultaneamente a qualidade das partições, a estabilidade dos resultados e o custo computacional, sem que necessariamente ocorram melhorias em todas essas dimensões. A Tabela~\ref{tab:sintese_comparativa} apresenta uma síntese comparativa dos principais resultados experimentais.
+
+\FloatBarrier
+
+\begin{table}[!h]
+    \centering
+    \caption{Síntese comparativa dos principais resultados}
+    \label{tab:sintese_comparativa}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{XXXX}
+        \toprule
+        \textbf{Dimensão} &
+        \textbf{K-Means} &
+        \textbf{DBSCAN} &
+        \textbf{BIRCH} \\
+        \midrule
+
+        Tratamento com maior redução do tempo sequencial
+        na maior amostra &
+        LOF &
+        IQR &
+        Isolation Forest \\
+
+        \midrule
+
+        Redução observada &
+        34,10\% &
+        57,32\% &
+        25,67\% \\
+
+        \midrule
+
+        Destaque de qualidade &
+        LOF &
+        Cenário original em resultados selecionados &
+        IQR nas execuções válidas \\
+
+        \midrule
+
+        Destaque de estabilidade ou concordância &
+        Repetibilidade com semente fixa &
+        Isolation Forest em relação ao original &
+        Winsorização entre ordenações \\
+
+        \midrule
+
+        Principal limitação observada &
+        Dependência das características dos dados e
+        da inicialização &
+        Sensibilidade à densidade e aos parâmetros &
+        Sensibilidade à ordem e formação de cluster único \\
+
+        \midrule
+
+        Maior speedup agregado &
+        2,108 &
+        2,263 &
+        2,112 \\
+
+        \midrule
+
+        ARI sequencial $\times$ paralelo &
+        1,0000 &
+        1,0000 &
+        1,0000 \\
+
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    {\footnotesize Fonte: elaboração própria, a partir
+    dos resultados experimentais.}
+\end{table}
+
+\FloatBarrier
+
+A comparação entre os algoritmos evidencia que a redução do volume de dados, isoladamente, não constitui um indicador suficiente para prever ganhos de desempenho. Enquanto determinados tratamentos favoreceram a redução do tempo de execução, outros produziram aumentos no custo computacional, mesmo após a remoção de registros. Os resultados obtidos com a winsorização reforçam essa interpretação, uma vez que foram observadas reduções no tempo de processamento sem alteração da quantidade de registros.
+
+Sob a perspectiva da qualidade dos agrupamentos, os resultados corroboram a necessidade de considerar as características dos algoritmos e dos conjuntos de dados na escolha das técnicas de tratamento de outliers, aspecto discutido no trabalho de referência \cite{NowakBrzezinska2022}. Entretanto, a presente investigação amplia essa discussão ao incorporar o desempenho computacional e a avaliação das estratégias de execução.
+
+Em relação ao paralelismo, diferentemente das abordagens direcionadas à aceleração dos próprios algoritmos de agrupamento, como a apresentada em \cite{Ahmed2025}, os resultados demonstram a viabilidade da distribuição de tarefas experimentais independentes como alternativa para reduzir o tempo de processamento, preservando as partições produzidas.
+
+No contexto do processo KDD, esses resultados reforçam a importância de avaliar conjuntamente as decisões relacionadas à preparação dos dados e à execução das técnicas de mineração, considerando possíveis compromissos entre qualidade dos agrupamentos e custo computacional.
+
+
+\subsection{Limitações experimentais}
+\label{sec:limitacoes_experimentais}
+
+Embora os resultados obtidos apresentem evidências relevantes sobre a influência dos tratamentos de outliers e a utilização do paralelismo, algumas limitações devem ser consideradas. A primeira refere-se à utilização de uma única base de dados. As características específicas dessa base podem influenciar os resultados, limitando sua generalização para outros domínios de aplicação. A segunda está relacionada ao ambiente computacional empregado, constituído por um processador de dois núcleos físicos e 4 GB de memória RAM. Os resultados de desempenho paralelo estão condicionados a essa arquitetura, não sendo possível extrapolá-los diretamente para ambientes com maior capacidade computacional.
+
+Outra limitação refere-se à configuração reduzida utilizada nos experimentos de paralelismo do DBSCAN com 20.000 e 50.000 registros. Nessas condições, foram utilizadas duas tarefas e uma repetição, diferentemente das demais configurações experimentais. Além disso, os tempos analisados correspondem à execução dos algoritmos de agrupamento sobre conjuntos de dados previamente tratados, não incluindo o custo computacional completo das técnicas de tratamento de outliers. Dessa forma, uma redução no tempo de agrupamento não implica necessariamente redução do tempo total do processo KDD.
+
+A utilização de parâmetros fixos entre os cenários também deve ser considerada. Embora essa estratégia contribua para o controle experimental, as configurações selecionadas podem não representar os parâmetros mais adequados para cada conjunto de dados após o tratamento de outliers. Adicionalmente, a utilização de uma semente fixa nas repetições do K-Means limita a avaliação da estabilidade diante de diferentes inicializações, enquanto a ocorrência de agrupamentos únicos no BIRCH exige cautela na interpretação dos índices internos e dos valores de ARI.
+
+Por fim, as diferenças na quantidade e na distribuição dos registros após os tratamentos dificultam a identificação isolada dos fatores responsáveis pelas variações de desempenho. Assim, os resultados representam evidências experimentais descritivas, não sendo suficientes para estabelecer relações causais definitivas ou superioridade estatística generalizada entre os métodos avaliados.
+
+
+\section{Conclusão}\label{sec:conclusion}
+Este trabalho investigou os efeitos de diferentes técnicas de tratamento de outliers sobre a qualidade, a estabilidade e o desempenho computacional dos algoritmos K-Means, DBSCAN e BIRCH, considerando estratégias de execução sequencial e paralela no contexto do processo KDD.
+
+Os resultados demonstraram que as técnicas de tratamento de outliers influenciaram de maneira distinta o comportamento dos algoritmos de agrupamento. Em relação à qualidade dos agrupamentos,verificou-se que o tratamento de outliers não proporcionou melhorias em todos os cenários experimentais. Esse comportamento indica que a escolha da técnica de tratamento deve considerar tanto as características dos dados quanto os fundamentos matemáticos e computacionais dos algoritmos utilizados.
+
+Quanto à estabilidade dos agrupamentos, os resultados obtidos por meio do Adjusted Rand Index (ARI) evidenciaram diferentes níveis de sensibilidade dos algoritmos às condições experimentais. Enquanto o K-Means apresentou elevada estabilidade nas condições avaliadas, o BIRCH demonstrou maior sensibilidade à ordem de apresentação dos registros e aos tratamentos aplicados. O DBSCAN, por sua vez, apresentou elevada concordância entre as partições originais e aquelas produzidas após determinados tratamentos de outliers.
+
+Quanto ao desempenho computacional, constatou-se que a redução da quantidade de registros não implica necessariamente a diminuição do tempo de execução. Os resultados sugerem que as alterações na distribuição dos dados também exercem influência sobre o comportamento computacional dos algoritmos.
+
+
+A aplicação do paralelismo por tarefas independentes apresentou resultados satisfatórios quanto à redução do tempo total de processamento. Considerando a amostra de 50.000 registros, foram obtidos valores globais de speedup agregado de aproximadamente 1,68, 1,81 e 1,88 para os algoritmos K-Means, DBSCAN e BIRCH, respectivamente. Além dos ganhos de desempenho, todas as 246 comparações experimentais apresentaram ARI mínimo igual a 1,0000, demonstrando que a estratégia de paralelismo adotada preservou os agrupamentos produzidos pelas execuções sequenciais nas condições avaliadas.
+
+Os resultados reforçam a necessidade de considerar conjuntamente os critérios de qualidade dos agrupamentos e de desempenho computacional na escolha das técnicas de tratamento de outliers, evitando decisões fundamentadas exclusivamente na quantidade de registros removidos.
+
+As conclusões estão condicionadas às características da base de dados, do ambiente computacional e do protocolo experimental adotado, conforme as limitações discutidas na subseção \ref{sec:limitacoes_experimentais}.
+
+Como trabalhos futuros, sugere-se ampliar os experimentos para bases de dados de diferentes domínios, volumes e dimensionalidades, incorporar outras técnicas de tratamento de outliers e algoritmos de agrupamento, bem como investigar estratégias de paralelismo com maior quantidade de processos e diferentes arquiteturas computacionais. Sugere-se, ainda, avaliar o custo computacional de todas as etapas do processo KDD, possibilitando uma análise mais abrangente dos benefícios proporcionados pelo tratamento de outliers e pelo processamento paralelo.
+
+% Referencias identificadas na literatura discutida; conferir dados bibliograficos antes de submeter.
+
+\bibliography{referencias}
+
+\end{document}
